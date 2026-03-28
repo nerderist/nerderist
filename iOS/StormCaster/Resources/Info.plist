@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Bundle Information -->
+    <key>CFBundleName</key>
+    <string>StormCaster</string>
+    <key>CFBundleDisplayName</key>
+    <string>StormCaster</string>
+    <key>CFBundleIdentifier</key>
+    <string>live.stormcaster.app</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+
+    <!-- Supported Platforms -->
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>MinimumOSVersion</key>
+    <string>16.0</string>
+
+    <!-- Orientation (Landscape only) -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- Status Bar -->
+    <key>UIStatusBarHidden</key>
+    <true/>
+    <key>UIViewControllerBasedStatusBarAppearance</key>
+    <false/>
+
+    <!-- Privacy - Camera -->
+    <key>NSCameraUsageDescription</key>
+    <string>StormCaster uses your camera to live stream and record video for storm chasing broadcasts.</string>
+
+    <!-- Privacy - Microphone -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>StormCaster uses your microphone to capture audio for live streaming and recording.</string>
+
+    <!-- Privacy - Location -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>StormCaster uses your location to display county, state, and GPS coordinates on stream overlays and the live map.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>StormCaster uses your location in the background to maintain live stream location data during broadcast.</string>
+
+    <!-- Privacy - Speech Recognition -->
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>StormCaster uses speech recognition to detect and filter profanity from your live stream audio.</string>
+
+    <!-- Privacy - Photo Library (for recording export) -->
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>StormCaster can save your recordings to your photo library.</string>
+
+    <!-- Background Modes -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>audio</string>
+        <string>location</string>
+        <string>processing</string>
+    </array>
+
+    <!-- Background Processing -->
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>live.stormcaster.app.reconnect</string>
+    </array>
+
+    <!-- App Transport Security (RTMP requires this) -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <!-- RTMP streaming endpoints - RTMP is not HTTPS -->
+            <key>a.rtmp.youtube.com</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <true/>
+                <key>NSIncludesSubdomains</key>
+                <true/>
+            </dict>
+            <key>ingest.pscp.tv</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <true/>
+            </dict>
+            <key>ingest.stormcaster.live</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <true/>
+            </dict>
+        </dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+
+    <!-- Scene Configuration -->
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+
+    <!-- Capabilities -->
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>camera-flash</string>
+        <string>video-camera</string>
+        <string>location-services</string>
+        <string>gyroscope</string>
+        <string>magnetometer</string>
+    </array>
+
+    <!-- Launch Screen -->
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>LaunchBackground</string>
+    </dict>
+
+    <!-- App Store Privacy Info (required for App Store) -->
+    <key>ITSPrivacyTypes</key>
+    <array>
+        <dict>
+            <key>NSPrivacyCollectedDataTypes</key>
+            <array>
+                <dict>
+                    <key>NSPrivacyCollectedDataType</key>
+                    <string>NSPrivacyCollectedDataTypePreciseLocation</string>
+                    <key>NSPrivacyCollectedDataTypeLinked</key>
+                    <false/>
+                    <key>NSPrivacyCollectedDataTypeTracking</key>
+                    <false/>
+                    <key>NSPrivacyCollectedDataTypePurposes</key>
+                    <array>
+                        <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+                    </array>
+                </dict>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>

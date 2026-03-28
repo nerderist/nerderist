@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StormCaster — Professional live streaming platform for storm chasers. Watch live broadcasts from the field.">
+  <meta name="theme-color" content="#111115">
+  <meta property="og:title" content="StormCaster Live">
+  <meta property="og:description" content="Watch live storm chasing broadcasts in real-time.">
+  <meta property="og:image" content="/assets/og-image.jpg">
+  <title>StormCaster — Live Storm Broadcasts</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────── -->
+<header>
+  <a href="/" class="logo">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+    </svg>
+    Storm<span>Caster</span>
+  </a>
+
+  <div class="header-stats">
+    <div class="live-count">
+      <span class="live-dot"></span>
+      <span id="live-count">0</span> LIVE
+    </div>
+    <span style="color: var(--text-muted)">|</span>
+    <span>
+      <span id="total-count">0</span> streams
+    </span>
+  </div>
+</header>
+
+<!-- ── MAP ─────────────────────────────────────────── -->
+<section id="map-section" aria-label="Live stream locations map">
+  <div id="map"></div>
+  <div class="map-overlay-label">LIVE MAP</div>
+</section>
+
+<!-- ── MAIN ─────────────────────────────────────────── -->
+<main>
+  <div class="section-header">
+    <h2 class="section-title">Live Streams</h2>
+    <span class="section-badge badge-live" id="live-badge">● LIVE</span>
+  </div>
+
+  <div id="streams-grid">
+    <!-- Loading skeletons -->
+    <div class="stream-card">
+      <div class="stream-thumb skeleton" style="aspect-ratio:16/9;"></div>
+      <div class="stream-info">
+        <div class="skeleton" style="height:16px;border-radius:4px;margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:12px;border-radius:4px;width:60%;"></div>
+      </div>
+    </div>
+    <div class="stream-card">
+      <div class="stream-thumb skeleton" style="aspect-ratio:16/9;"></div>
+      <div class="stream-info">
+        <div class="skeleton" style="height:16px;border-radius:4px;margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:12px;border-radius:4px;width:70%;"></div>
+      </div>
+    </div>
+    <div class="stream-card">
+      <div class="stream-thumb skeleton" style="aspect-ratio:16/9;"></div>
+      <div class="stream-info">
+        <div class="skeleton" style="height:16px;border-radius:4px;margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:12px;border-radius:4px;width:50%;"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer>
+  <p>
+    ⚡ <strong>StormCaster</strong> — Professional Live Streaming for Storm Chasers
+    &nbsp;·&nbsp;
+    <a href="https://apps.apple.com" target="_blank" rel="noopener">iOS App</a>
+    &nbsp;·&nbsp;
+    <a href="mailto:support@stormcaster.live">Support</a>
+    &nbsp;·&nbsp;
+    <a href="/privacy">Privacy</a>
+  </p>
+  <p style="margin-top:8px; font-size:11px;">
+    All streams are subject to content moderation. Hate speech, nudity, and violence are prohibited.
+  </p>
+</footer>
+
+<!-- ── TOAST NOTIFICATIONS ──────────────────────────── -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ── SCRIPTS ──────────────────────────────────────── -->
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WLs=" crossorigin=""></script>
+
+<!-- Socket.IO -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.1/socket.io.min.js"
+  integrity="sha512-AI5A3zIoeRSEEX9z3Vyir8NqSMC1pY7r5h2cE+9J6FLsoEmSSGLFaqMQw8SWvoONXogkfFrkQiJfLeHLz3+Hg=="
+  crossorigin="anonymous"></script>
+
+<!-- App JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
